@@ -1,0 +1,11 @@
+{
+  "identifier": "default",
+  "description": "Default capability set for TianZiGe Writer",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "opener:default",
+    "sql:default",
+    "sql:allow-execute"
+  ]
+}

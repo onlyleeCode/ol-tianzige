@@ -1,0 +1,33 @@
+[package]
+name = "tianzige_writer"
+version = "1.0.0"
+description = "田字格书写分析 Tauri 后端"
+authors = ["BAILU AI"]
+edition = "2021"
+rust-version = "1.70"
+
+[lib]
+name = "tianzige_writer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7", default-features = false , features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["wry", "dynamic-acl"] }
+tauri-plugin-opener = "2.7"
+# tauri-plugin-sql 稳定版最高 2.6.0（2.7 不存在）；特性只有 sqlite/mysql/postgres（build-psi 不存在）。
+# sqlite 特性 = sqlx/sqlite + sqlx/runtime-tokio，启动时按 tauri.conf.json plugins.sql.preload 建库并跑迁移。
+tauri-plugin-sql = { version = "2.6", features = ["sqlite"] }
+# Rust 命令复用插件管理的连接池：DbPool::Sqlite(sqlx::Pool<Sqlite>) 变体字段公开，
+# 须与插件解析到同一个 sqlx 0.8.x 才能类型互通（Cargo 会做特性/版本合并）。
+sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

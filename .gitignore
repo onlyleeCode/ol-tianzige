@@ -1,0 +1,39 @@
+# Dependencies and generated output
+/node_modules/
+/dist/
+/coverage/
+/src-tauri/target/
+/src-tauri/gen/
+/scripts/.bundle/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Local workspace state and nested local repository
+/.zcode/
+/田字格/
+.idea/
+*.suo
+*.user
+
+# Environment, credentials, and local data
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
