@@ -36,6 +36,20 @@
 - `save_session` 在事务内替换会话快照及旧笔画，不是追加操作；IPC 返回成功/错误，不返回内部生成的会话 ID。单笔追加使用 `save_stroke`。
 - Tauri 的 `devUrl` 固定指向 5173，`frontendDist` 指向 `../dist`，改端口需同步配置。修改原生权限或资源访问前检查 `tauri.conf.json` 的 CSP 与 `src-tauri/capabilities/default.json`；保留 `src-tauri/src/main.rs` 的 Windows release 隐藏控制台属性。
 
+## Agent skills
+
+### Issue tracker
+
+本仓库使用 GitHub Issues 跟踪需求、规格和问题，并通过 `gh` 操作。详见 `docs/agents/issue-tracker.md`。
+
+### Triage labels
+
+使用 `needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human` 和 `wontfix`。详见 `docs/agents/triage-labels.md`。
+
+### Domain docs
+
+采用单一上下文布局；领域词汇表位于仓库根目录，ADR 位于 `docs/adr/`。详见 `docs/agents/domain.md`。
+
 ## 验证注意
 - jsdom 会输出 Canvas `getContext()` 未实现警告；测试通过不能证明像素绘制、真实图片导出或 Tauri/SQLite 持久化正常，相关变更需在浏览器或桌面 WebView 中验证。
 - `tests/verify-plan.test.ts` 包含通过 `process.cwd()` 读取源码的白盒断言，须从根目录运行；重构函数名或源码结构时同步检查这些断言。
